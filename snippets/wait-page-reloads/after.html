@@ -11,9 +11,9 @@
     onDone();
   }
 
-  // Stands in for the server here: done at the fifth question.
+  // Stands in for the server here: done at the seventh question.
   let asked = 0;
-  waitUntilDone(async () => ++asked > 4, {
+  waitUntilDone(async () => ++asked > 6, {
     onDone: () => { document.querySelector("#progress").textContent = "Done. You can continue."; },
   });
 </script>

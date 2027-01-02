@@ -9,5 +9,5 @@ export default {
   "dialog-without-focus": ["Tab", "Enter", "Escape", "Tab"],
   "code-in-separate-boxes": ["Tab", "1", "2", "3", "4", "5", "6", "Backspace", "Backspace"],
   "rewrite-while-typing": ["Tab", "ArrowRight", ...Array(7).fill("ArrowLeft"), "Backspace", "Backspace", "1", "5", "Tab", "Shift+Tab"],
-  "wait-page-reloads": [L("Space", 16000)],
+  "wait-page-reloads": [L("Space", 28000)],
 };

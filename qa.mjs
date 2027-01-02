@@ -15,7 +15,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const A = '@irs-public/aloud';
-const T = 30000;
+const T = 60000;
 let browser, page, sr, press, type, listen, settle, context = () => undefined, stop = async () => {};
 if (reader === 'voiceover') {
   const vo = await import(`${A}/web/voiceover`);
@@ -60,8 +60,10 @@ try {
       const name = `${id}/${variant}`;
       const log = [];
       all[name] = { sha256: createHash('sha256').update(readFileSync(`snippets/${name}.html`, 'utf8').replaceAll('\r\n', '\n')).digest('hex'), steps: log };
-      const response = await page.goto(`${base}/${name}`, { waitUntil: 'load' });
-      if (!response.ok()) throw new Error(`${name} did not load`);
+      const open = () => page.goto(`${base}/${name}`, { waitUntil: 'load' });
+      // A page that is reloading itself can take the place of the next one.
+      const response = await open() ?? await open();
+      if (!response?.ok()) throw new Error(`${name} did not load`);
       await page.bringToFront();
       await settle();
       await page.locator('#start').click();

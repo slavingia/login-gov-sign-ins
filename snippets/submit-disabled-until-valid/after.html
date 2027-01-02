@@ -1,27 +1,25 @@
 <form class="usa-form" novalidate>
   <label class="usa-label" for="email">Email address</label>
-  <span class="usa-error-message" id="email-error" hidden>Enter an email address, like name@example.com</span>
-  <input class="usa-input" id="email" name="email" type="email" autocomplete="email" required>
+  <span class="usa-error-message" id="email-error" role="alert"></span>
+  <input class="usa-input" id="email" name="email" type="email" autocomplete="email" required
+    aria-invalid="false" aria-describedby="email-error"
+    data-error="Enter an email address, like name@example.com">
   <button class="usa-button">Continue</button>
 </form>
 <a class="usa-link" href="#help">Get help</a>
 
 <script>
-  // Each field has its error in #<field id>-error. On submit, shows the error
-  // of every field that is not valid and moves focus to the first one.
+  // Each field has its error text in data-error and a place for it in
+  // #<field id>-error. On submit, shows the error of every field that is not
+  // valid and moves focus to the first one. The place is an alert because
+  // moving focus to the field someone is already in says nothing by itself.
   function showErrors(form) {
     const invalid = [];
-    for (const field of form.querySelectorAll("input, select, textarea")) {
-      const error = document.getElementById(`${field.id}-error`);
-      if (!error) continue;
+    for (const field of form.querySelectorAll("[data-error]")) {
       const bad = !field.validity.valid;
-      error.hidden = !bad;
-      field.removeAttribute("aria-invalid");
-      field.removeAttribute("aria-describedby");
-      if (!bad) continue;
-      field.setAttribute("aria-invalid", "true");
-      field.setAttribute("aria-describedby", error.id);
-      invalid.push(field);
+      document.getElementById(`${field.id}-error`).textContent = bad ? field.dataset.error : "";
+      field.setAttribute("aria-invalid", String(bad));
+      if (bad) invalid.push(field);
     }
     invalid[0]?.focus();
     return invalid.length === 0;

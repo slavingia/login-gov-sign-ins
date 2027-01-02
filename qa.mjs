@@ -1,5 +1,5 @@
 // Presses keys on each page with a real screen reader running and records what it said.
-// Usage: node qa.mjs nvda|voiceover|none [fix id]
+// Usage: node qa.mjs nvda|voiceover|none [fix ids, with commas]
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -55,7 +55,7 @@ const save = (extra = {}) => writeFileSync(`out/${reader}.json`, JSON.stringify(
 let failed;
 try {
   for (const [id, keys] of Object.entries(scenarios)) {
-    if (process.argv[3] && process.argv[3] !== id) continue;
+    if (process.argv[3] && !process.argv[3].split(',').includes(id)) continue;
     for (const variant of readdirSync(`snippets/${id}`).map((f) => f.replace('.html', '')).sort().reverse()) {
       const name = `${id}/${variant}`;
       const log = [];

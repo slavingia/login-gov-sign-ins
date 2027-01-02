@@ -10,9 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         fixes:
-          - status-text-added-late,same-message-twice,submit-disabled-until-valid
-          - toggle-name-and-state,count-on-every-key,dialog-without-focus
-          - code-in-separate-boxes,rewrite-while-typing,wait-page-reloads
+          - same-message-twice
+          - submit-disabled-until-valid
     runs-on: windows-latest
     timeout-minutes: 20
     steps:

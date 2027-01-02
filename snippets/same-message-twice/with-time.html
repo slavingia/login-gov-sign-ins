@@ -1,0 +1,7 @@
+<button class="usa-button" type="button" id="save">Save estimate</button>
+<p role="status" id="status"></p>
+
+<script>
+  let n = 0; function announce(t) { document.querySelector("#status").textContent = ++n > 1 ? `${t} Saved ${n} times.` : t; }
+  document.querySelector("#save").addEventListener("click", () => announce("Estimate saved."));
+</script>

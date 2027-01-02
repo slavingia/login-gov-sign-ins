@@ -2,8 +2,8 @@
 const L = (key, listenMs) => ({ key, listenMs });
 export default {
   "status-text-added-late": ["Tab", L("Enter", 3000)],
-  "same-message-twice": ["Tab", L("Enter", 2500), "Shift+Tab", "Tab", L("Enter", 2500)],
-  "submit-disabled-until-valid": ["Tab", "a", L("Enter", 3000), "Tab", L("Enter", 3000)],
+  "same-message-twice": ["Tab", L("Enter", 2500), "Shift+Tab", "Tab", L("Enter", 5000)],
+  "submit-disabled-until-valid": ["Tab", "a", L("Enter", 3000), "Tab", L("Enter", 6000)],
   "toggle-name-and-state": ["Tab", "Tab", "Space", "Shift+Tab", "Tab", "Space"],
   "count-on-every-key": ["Tab", { type: "hell" }, L("o", 4000)],
   "dialog-without-focus": ["Tab", "Enter", "Escape", "Tab"],

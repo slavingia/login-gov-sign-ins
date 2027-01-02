@@ -1,0 +1,11 @@
+<button id="confirm" class="usa-button" type="button">Confirm email</button>
+
+<script>
+  // The message becomes a live region after its text is already inside.
+  document.querySelector("#confirm").addEventListener("click", () => {
+    const toast = document.createElement("div");
+    toast.textContent = "Email address confirmed";
+    document.body.append(toast);
+    setTimeout(() => toast.setAttribute("role", "status"), 500);
+  });
+</script>

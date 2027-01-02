@@ -1,0 +1,10 @@
+<label class="usa-label" for="comment">Comment</label>
+<textarea class="usa-textarea" id="comment" maxlength="20" aria-describedby="count"></textarea>
+<span class="usa-hint" id="count" aria-live="polite">20 characters allowed</span>
+
+<script>
+  document.querySelector("#comment").addEventListener("input", ({ target }) => {
+    document.querySelector("#count").textContent =
+      `${target.maxLength - target.value.length} characters left`;
+  });
+</script>

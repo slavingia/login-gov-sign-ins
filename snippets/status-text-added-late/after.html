@@ -1,0 +1,10 @@
+<button id="confirm" class="usa-button" type="button">Confirm email</button>
+
+<!-- In the page from the start, and empty. -->
+<div id="toast" role="status"></div>
+
+<script>
+  document.querySelector("#confirm").addEventListener("click", () => {
+    document.querySelector("#toast").textContent = "Email address confirmed";
+  });
+</script>

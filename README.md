@@ -1,5 +1,7 @@
-# Date field with real screen readers
+# Eight accessibility fixes, heard with NVDA and VoiceOver
 
-Checks GSA-TTS/identity-idp#14238. It types a birth date into the single date field, before and after that change, with real NVDA (Windows, Chromium) and real VoiceOver (macOS, Safari) running on temporary GitHub machines, and records what each one said after every key.
+Presses the same keys on a page before and after each fix, with a real screen reader running on a GitHub machine, and keeps what it said. The pages are in `snippets/`, the keys in `scenarios.mjs`. They are test pages, not Login.gov or IRS pages.
 
-The pages use the HTML that `MemorableDateComponent` renders and the field's real script, without the rest of the page or its styles. All dates are made up.
+`node qa.mjs nvda` needs a Windows machine, `node qa.mjs voiceover` a GitHub-hosted Mac. `node qa.mjs none` presses the keys with no screen reader.
+
+An empty result means nothing was captured. It is not proof that nothing was said.

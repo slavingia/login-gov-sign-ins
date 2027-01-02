@@ -1,0 +1,19 @@
+<h2>We are checking your information</h2>
+<p>This can take up to a minute. Keep this page open.</p>
+<p>If you close it, you will need to start again.</p>
+<p id="progress" role="status"></p>
+
+<script>
+  // Asks the server in the background. `check` returns true when the work is
+  // done, for example: async () => (await fetch("/status")).status === 200
+  async function waitUntilDone(check, { everyMs = 4000, onDone }) {
+    while (!(await check())) await new Promise((next) => setTimeout(next, everyMs));
+    onDone();
+  }
+
+  // Stands in for the server here: done at the third question.
+  let asked = 0;
+  waitUntilDone(async () => ++asked > 2, {
+    onDone: () => { document.querySelector("#progress").textContent = "Done. You can continue."; },
+  });
+</script>

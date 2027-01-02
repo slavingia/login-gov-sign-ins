@@ -1,0 +1,16 @@
+<button id="save" class="usa-button" type="button">Save estimate</button>
+<p id="save-status" role="status"></p>
+
+<script>
+  // Empties the region first, then writes the message a moment later, so the
+  // same words count as a change every time.
+  function announce(status, message) {
+    clearTimeout(status.announceTimer);
+    status.textContent = "";
+    status.announceTimer = setTimeout(() => { status.textContent = message; }, 100);
+  }
+
+  document.querySelector("#save").addEventListener("click", () => {
+    announce(document.querySelector("#save-status"), "Estimate saved.");
+  });
+</script>

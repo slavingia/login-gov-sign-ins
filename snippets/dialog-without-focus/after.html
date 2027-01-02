@@ -1,0 +1,16 @@
+<button id="open" class="usa-button" type="button">Delete account</button>
+<a class="usa-link" href="#help">Get help</a>
+
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h2 class="usa-modal__heading" id="confirm-title">Delete your account?</h2>
+  <p id="confirm-text">You can't undo this.</p>
+  <button id="cancel" class="usa-button" type="button">Keep my account</button>
+</dialog>
+
+<script>
+  // showModal() moves focus in, keeps it in, closes on Escape and returns
+  // focus to the button that opened it.
+  const box = document.querySelector("#confirm");
+  document.querySelector("#open").addEventListener("click", () => box.showModal());
+  document.querySelector("#cancel").addEventListener("click", () => box.close());
+</script>

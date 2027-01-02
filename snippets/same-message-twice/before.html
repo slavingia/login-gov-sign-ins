@@ -1,0 +1,9 @@
+<button id="save" class="usa-button" type="button">Save estimate</button>
+<p id="save-status" role="status"></p>
+
+<script>
+  // The second save writes the words that are already there.
+  document.querySelector("#save").addEventListener("click", () => {
+    document.querySelector("#save-status").textContent = "Estimate saved.";
+  });
+</script>

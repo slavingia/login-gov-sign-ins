@@ -1,0 +1,16 @@
+<label class="usa-label" for="password">Password</label>
+<input class="usa-input" id="password" type="password" autocomplete="current-password">
+<button id="toggle" class="usa-button usa-button--unstyled" type="button"
+  aria-controls="password" aria-pressed="false">Show password</button>
+
+<script>
+  // The name and the state both change, so they contradict each other:
+  // "Hide password, pressed".
+  document.querySelector("#toggle").addEventListener("click", ({ currentTarget: toggle }) => {
+    const input = document.querySelector("#password");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.textContent = show ? "Hide password" : "Show password";
+    toggle.setAttribute("aria-pressed", String(show));
+  });
+</script>

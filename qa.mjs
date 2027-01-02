@@ -1,29 +1,35 @@
-// Types a birth date into the field with a real screen reader running, and records what it said
-// and what the field held after each key. Usage: node qa.mjs nvda|voiceover|none
+// Presses keys on each page with a real screen reader running and records what it said.
+// Usage: node qa.mjs nvda|voiceover|none [fix id]
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import scenarios from './scenarios.mjs';
 const reader = process.argv[2] ?? 'none';
 mkdirSync('out', { recursive: true });
+const shell = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Test page</title><style>body{font:18px/1.5 system-ui}:focus{outline:3px solid #174acb}</style></head><body><main><h1>Test page</h1><button id="start" type="button">Start</button>\n${body}</main></body></html>`;
 const server = createServer((req, res) => {
-  const name = req.url.split('?')[0].slice(1);
-  try { const body = readFileSync(`pages/${name}`); res.setHeader('Content-Type', name.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8'); res.end(body); } catch { res.statusCode = 404; res.end(); }
+  const file = `snippets${req.url.split('?')[0]}.html`;
+  if (!existsSync(file)) { res.statusCode = 404; return res.end(); }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(shell(readFileSync(file, 'utf8')));
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const A = '@irs-public/aloud';
-let browser, page, sr, press, settle, stop = async () => {};
 const T = 30000;
+let browser, page, sr, press, type, listen, settle, context = () => undefined, stop = async () => {};
 if (reader === 'voiceover') {
   const vo = await import(`${A}/web/voiceover`);
   const { safari } = await import(`${A}/src/web/safari.mjs`);
   browser = await safari.launch();
-  const context = await browser.newContext({ viewport: { width: 1024, height: 600 } });
-  page = await context.newPage();
+  const ctx = await browser.newContext({ viewport: { width: 1024, height: 600 } });
+  page = await ctx.newPage();
   sr = await vo.startVoiceOver();
   const focus = () => page.evaluate(() => ({ title: document.title, focused: Boolean(document.activeElement && document.activeElement !== document.body) }));
   press = (key) => vo.voiceOverCommand(sr, 'press', key, T, { focus });
-  settle = () => vo.settleVoiceOver(sr, T);
-  stop = async () => { await vo.stopVoiceOver(sr); await context.close(); };
+  type = (text) => vo.voiceOverCommand(sr, 'type', text, T, { focus });
+  listen = (key, ms) => vo.voiceOverListen(sr, key, ms, T, { focus });
+  settle = () => vo.settleVoiceOver(sr, T); context = vo.captureContext;
+  stop = async () => { await vo.stopVoiceOver(sr); await ctx.close(); };
 } else {
   const { chromium } = await import('playwright');
   browser = await chromium.launch({ headless: reader === 'none', executablePath: process.env.CHROME_PATH || undefined });
@@ -32,33 +38,45 @@ if (reader === 'voiceover') {
     const nv = await import(`${A}/web/nvda`);
     sr = await nv.startNvda();
     press = (key) => nv.nvdaCommand(sr, 'press', key, T, { settle: true });
-    settle = () => nv.settleNvda(sr, T);
+    type = (text) => nv.nvdaCommand(sr, 'type', text, T, { settle: true });
+    listen = (key, ms) => nv.nvdaListen(sr, key, ms, T, { settle: true });
+    settle = () => nv.settleNvda(sr, T); context = nv.captureContext;
     stop = () => nv.stopNvda(sr);
-  } else { press = async (key) => { await page.keyboard.press(key); return []; }; settle = async () => []; }
+  } else {
+    press = async (key) => { await page.keyboard.press(key); return []; };
+    type = async (text) => { await page.keyboard.type(text); return []; };
+    listen = async (key, ms) => { await page.keyboard.press(key); await new Promise((r) => setTimeout(r, ms)); return []; };
+    settle = async () => [];
+  }
 }
-const state = () => page.evaluate(() => { const i = document.querySelector('[data-nds-date-single] input'); return { value: i.value, caret: i.selectionStart, rewrites: window.rewrites, parts: [...document.querySelectorAll('.validated-field__input')].map((x) => x.value).join('-'), focus: document.activeElement.id.replace(/[0-9a-f-]{8,}/, '') || document.activeElement.tagName }; });
-const keys = { type: [...'04281986'], correct: ['Backspace', 'Backspace', '7', '9'], leave: ['Tab'], back: ['Shift+Tab'],
-  // Change only the day in the finished date, 28 to 15.
-  day: ['ArrowRight', ...Array(7).fill('ArrowLeft'), 'Backspace', 'Backspace', '1', '5'], leaveAgain: ['Tab'] };
+const state = () => page.evaluate(() => { const a = document.activeElement; return { focus: a.id || a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30) || a.tagName, live: [...document.querySelectorAll('[role=status],[aria-live]')].map((x) => x.textContent) }; }).catch((e) => ({ error: e.message }));
 const all = {};
+const save = (extra = {}) => writeFileSync(`out/${reader}.json`, JSON.stringify({ reader, screenReaderVersion: sr?.version, browser: browser.version(), ...extra, pages: all }, null, 2));
 let failed;
 try {
-  for (const variant of ['before', 'after']) {
-    const log = (all[variant] = []);
-    const response = await page.goto(`${base}/${variant}.html`, { waitUntil: 'load' });
-    if (!response.ok()) throw new Error('page did not load');
-    await page.bringToFront();
-    await settle();
-    await page.locator('#start').click();
-    await settle();
-    const go = async (phase, key) => { const said = await press(key); log.push({ phase, key, said, ...(await state()) }); console.log(variant, JSON.stringify(log.at(-1))); };
-    await go('enter', 'Tab');
-    for (const [phase, list] of Object.entries(keys)) for (const key of list) await go(phase, key);
-    writeFileSync(`out/${reader}.json`, JSON.stringify(all, null, 2));
+  for (const [id, keys] of Object.entries(scenarios)) {
+    if (process.argv[3] && process.argv[3] !== id) continue;
+    for (const variant of readdirSync(`snippets/${id}`).map((f) => f.replace('.html', '')).sort().reverse()) {
+      const name = `${id}/${variant}`;
+      const log = [];
+      all[name] = { sha256: createHash('sha256').update(readFileSync(`snippets/${name}.html`, 'utf8').replaceAll('\r\n', '\n')).digest('hex'), steps: log };
+      const response = await page.goto(`${base}/${name}`, { waitUntil: 'load' });
+      if (!response.ok()) throw new Error(`${name} did not load`);
+      await page.bringToFront();
+      await settle();
+      await page.locator('#start').click();
+      await settle();
+      for (const step of keys) {
+        const said = typeof step === 'string' ? await press(step) : step.type ? await type(step.type) : await listen(step.key, step.listenMs);
+        log.push({ step, said, context: context(said), ...(await state()) });
+        console.log(name, JSON.stringify(log.at(-1)));
+      }
+      save();
+    }
   }
 } catch (error) { failed = error; console.error(error); }
 try { await stop(); } catch (error) { console.error(error); }
 await browser.close().catch(() => {});
 server.close();
-writeFileSync(`out/${reader}.json`, JSON.stringify({ screenReaderVersion: sr?.version, browser: browser.version(), ...all }, null, 2));
+save({ failed: failed?.message });
 process.exit(failed ? 1 : 0);

@@ -1,7 +1,7 @@
-name: Date field with real screen readers
+name: Accessibility fixes with real screen readers
 on:
   push:
-    branches: [qa-14238-screen-readers]
+    branches: [qa-aloud-fixes]
 permissions:
   contents: read
 jobs:

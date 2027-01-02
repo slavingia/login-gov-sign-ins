@@ -1,0 +1,22 @@
+<label class="usa-label" for="comment">Comment</label>
+<textarea class="usa-textarea" id="comment" maxlength="20" aria-describedby="hint"></textarea>
+<span class="usa-sr-only" id="hint">20 characters allowed</span>
+<span class="usa-hint" id="count" aria-hidden="true">20 characters allowed</span>
+<span class="usa-sr-only" id="spoken-count" role="status"></span>
+
+<style>
+  /* USWDS already has this class. */
+  .usa-sr-only { position: absolute; left: -999em; right: auto; }
+</style>
+
+<script>
+  // The count on screen changes with every key. The one that is read out
+  // waits until the person has stopped typing for a second.
+  let timer;
+  document.querySelector("#comment").addEventListener("input", ({ target }) => {
+    const left = `${target.maxLength - target.value.length} characters left`;
+    document.querySelector("#count").textContent = left;
+    clearTimeout(timer);
+    timer = setTimeout(() => { document.querySelector("#spoken-count").textContent = left; }, 1000);
+  });
+</script>

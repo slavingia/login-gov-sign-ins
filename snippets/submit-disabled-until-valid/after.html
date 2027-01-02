@@ -1,0 +1,33 @@
+<form class="usa-form" novalidate>
+  <label class="usa-label" for="email">Email address</label>
+  <span class="usa-error-message" id="email-error" hidden>Enter an email address, like name@example.com</span>
+  <input class="usa-input" id="email" name="email" type="email" autocomplete="email" required>
+  <button class="usa-button">Continue</button>
+</form>
+<a class="usa-link" href="#help">Get help</a>
+
+<script>
+  // Each field has its error in #<field id>-error. On submit, shows the error
+  // of every field that is not valid and moves focus to the first one.
+  function showErrors(form) {
+    const invalid = [];
+    for (const field of form.querySelectorAll("input, select, textarea")) {
+      const error = document.getElementById(`${field.id}-error`);
+      if (!error) continue;
+      const bad = !field.validity.valid;
+      error.hidden = !bad;
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+      if (!bad) continue;
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", error.id);
+      invalid.push(field);
+    }
+    invalid[0]?.focus();
+    return invalid.length === 0;
+  }
+
+  document.querySelector("form").addEventListener("submit", (event) => {
+    if (!showErrors(event.target)) event.preventDefault();
+  });
+</script>

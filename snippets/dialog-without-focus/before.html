@@ -1,0 +1,14 @@
+<button id="open" class="usa-button" type="button">Delete account</button>
+<a class="usa-link" href="#help">Get help</a>
+
+<div id="confirm" class="usa-modal" hidden>
+  <h2 class="usa-modal__heading">Delete your account?</h2>
+  <p>You can't undo this.</p>
+  <button id="cancel" class="usa-button" type="button">Keep my account</button>
+</div>
+
+<script>
+  const box = document.querySelector("#confirm");
+  document.querySelector("#open").addEventListener("click", () => { box.hidden = false; });
+  document.querySelector("#cancel").addEventListener("click", () => { box.hidden = true; });
+</script>

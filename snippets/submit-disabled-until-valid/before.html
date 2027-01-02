@@ -1,0 +1,14 @@
+<form class="usa-form" novalidate>
+  <label class="usa-label" for="email">Email address</label>
+  <input class="usa-input" id="email" name="email" type="email" autocomplete="email" required>
+  <button class="usa-button" disabled>Continue</button>
+</form>
+<a class="usa-link" href="#help">Get help</a>
+
+<script>
+  const form = document.querySelector("form");
+  form.addEventListener("input", () => {
+    form.querySelector("button").disabled = !form.checkValidity();
+  });
+  form.addEventListener("submit", (event) => event.preventDefault());
+</script>

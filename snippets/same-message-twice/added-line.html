@@ -1,7 +1,0 @@
-<button class="usa-button" type="button" id="save">Save estimate</button>
-<p role="status" id="status"></p>
-
-<script>
-  function announce(t) { const p = document.createElement("span"); p.textContent = t; document.querySelector("#status").append(p); }
-  document.querySelector("#save").addEventListener("click", () => announce("Estimate saved."));
-</script>

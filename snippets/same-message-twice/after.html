@@ -2,12 +2,12 @@
 <p id="save-status" role="status"></p>
 
 <script>
-  // Empties the region first, then writes the message a moment later, so the
-  // same words count as a change every time.
+  // A screen reader says a message only when the text changes. When the same
+  // message comes again, a no-break space at the end makes it a change that
+  // nobody sees or hears. Emptying the region and writing the message again
+  // after 100 ms works in NVDA, but VoiceOver in Safari says nothing.
   function announce(status, message) {
-    clearTimeout(status.announceTimer);
-    status.textContent = "";
-    status.announceTimer = setTimeout(() => { status.textContent = message; }, 100);
+    status.textContent = status.textContent === message ? `${message}\u00a0` : message;
   }
 
   document.querySelector("#save").addEventListener("click", () => {

@@ -49,7 +49,7 @@ if (reader === 'voiceover') {
     settle = async () => [];
   }
 }
-const state = () => page.evaluate(() => { const a = document.activeElement; return { focus: a.id || a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30) || a.tagName, live: [...document.querySelectorAll('[role=status],[aria-live]')].map((x) => x.textContent) }; }).catch((e) => ({ error: e.message }));
+const state = () => page.evaluate(() => { const a = document.activeElement; return { values: [...document.querySelectorAll('main input')].map((x) => x.value), focus: a.id || a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30) || a.tagName, live: [...document.querySelectorAll('[role=status],[aria-live]')].map((x) => x.textContent) }; }).catch((e) => ({ error: e.message }));
 const all = {};
 const save = (extra = {}) => writeFileSync(`out/${reader}.json`, JSON.stringify({ reader, screenReaderVersion: sr?.version, browser: browser.version(), ...extra, pages: all }, null, 2));
 let failed;

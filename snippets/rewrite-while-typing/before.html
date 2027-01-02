@@ -1,0 +1,17 @@
+<label class="usa-label" for="birth-date">Date of birth</label>
+<span class="usa-hint" id="birth-date-hint">For example: 04 28 1986</span>
+<input class="usa-input" id="birth-date" type="text" inputmode="numeric" autocomplete="bday"
+  aria-describedby="birth-date-hint" value="04 / 28 / 1979">
+<button class="usa-button" type="button">Continue</button>
+
+<script>
+  function dateText(value) {
+    const digits = value.replace(/\D/g, "").slice(0, 8);
+    return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join(" / ");
+  }
+
+  // Rewrites the value on every key, which also moves the caret to the end.
+  document.querySelector("#birth-date").addEventListener("input", ({ target }) => {
+    target.value = dateText(target.value);
+  });
+</script>

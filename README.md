@@ -1,4 +1,4 @@
-# Eight accessibility fixes, heard with NVDA and VoiceOver
+# Nine accessibility fixes, heard with NVDA and VoiceOver
 
 Presses the same keys on a page before and after each fix, with a real screen reader running on a GitHub machine, and keeps what it said. The pages are in `snippets/`, the keys in `scenarios.mjs`. They are test pages, not Login.gov or IRS pages.
 

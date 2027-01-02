@@ -1,0 +1,40 @@
+name: Date field with real screen readers
+on:
+  push:
+    branches: [qa-14238-screen-readers]
+permissions:
+  contents: read
+jobs:
+  nvda:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '24' }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx --yes @guidepup/setup@0.25.3 setup --ci
+      - run: npx --yes @guidepup/setup@0.25.3 install
+      - run: node qa.mjs nvda
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: nvda, path: out }
+  voiceover:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      ALOUD_ALLOW_NATIVE_DESKTOP: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '24' }
+      - run: npm install --no-audit --no-fund
+      - run: node node_modules/@irs-public/aloud/src/web/voiceover-setup.mjs
+      - run: |
+          defaults write com.apple.Safari AllowJavaScriptFromAppleEvents -bool true
+          defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
+      - run: node qa.mjs voiceover
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: voiceover, path: out }

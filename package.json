@@ -1,0 +1,2 @@
+{ "name": "date-field-screen-reader-check", "private": true, "type": "module",
+  "dependencies": { "@irs-public/aloud": "github:IRS-Public/aloud#5693bbbb0777482f2953a5fe3a95d087b8e8489f", "@guidepup/guidepup": "0.34.0", "@axe-core/playwright": "4.13.0", "playwright": "1.63.0" } }

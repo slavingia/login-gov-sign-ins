@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Date of birth</title>
+<style>body{font:18px/1.5 system-ui;padding:1rem}.display-none{display:none!important}.usa-sr-only{position:absolute;left:-999em}input,button{font:inherit;padding:.5rem}</style></head>
+<body><main><h1>Enter your details</h1><button type="button" id="start">Start here</button><form novalidate><lg-nds-date-field class="display-block">
+<label class="usa-label" id="memorable-date-label-68e57e0a" data-nds-date-fallback="">
+    Date of birth
+</label>
+  <lg-memorable-date min="1900-01-01" max="2010-01-01" allow-placeholder-values="false" data-nds-date-fallback="">    <div class="date-fields">
+      <script type="application/json" class="memorable-date__error-strings">{"error_messages":{"missing_month_day_year":"Enter a Date of birth","missing_month_day":"Enter a month and day","missing_month_year":"Enter a month and year","missing_day_year":"Enter a day and year","missing_month":"Enter a month","missing_day":"Enter a day","missing_year":"Enter a year","invalid_month":"Enter a month between 1 and 12","invalid_day":"Enter a day between 1 and 31","invalid_year":"Enter a year with 4 numbers","invalid_date":"The entry is not a valid date","range_underflow":"Enter a date on or after January 1, 1900","range_overflow":"Enter a date on or before January 1, 2010","outside_date_range":"Enter a Date of birth between January 1, 1900 and January 1, 2010"},"range_errors":[]}</script>
+        <lg-validated-field error-id="validated-field-error-68e57e0a">
+          
+            <div aria-labelledby="memorable-date-label-68e57e0a" class="margin-bottom-4 string required doc_dob_month usa-form-group margin-y-0"><label class="usa-label string required usa-label" id="memorable-date-month-label-68e57e0a" for="doc_dob_month">Month</label><input type="text" class="string required validated-field__input memorable-date__month usa-input" minlength="1" maxlength="2" aria-invalid="false" aria-labelledby="memorable-date-month-label-68e57e0a memorable-date-month-hint-68e57e0a" aria-describedby="validated-field-error-68e57e0a" required="required" pattern="(1[0-2])|(0?[1-9])" name="doc[dob][month]" id="doc_dob_month"></div>
+
+          <span id="memorable-date-month-hint-68e57e0a" class="display-none">
+            Example: 4
+          </span>
+          </lg-validated-field>
+          <lg-validated-field error-id="validated-field-error-68e57e0a">
+          
+          <div aria-labelledby="memorable-date-label-68e57e0a" class="margin-bottom-4 string required doc_dob_day usa-form-group margin-y-0"><label class="usa-label string required usa-label" id="memorable-date-day-label-68e57e0a" for="doc_dob_day">Day</label><input type="text" class="string required validated-field__input memorable-date__day usa-input" minlength="1" maxlength="2" aria-invalid="false" aria-labelledby="memorable-date-day-label-68e57e0a memorable-date-day-hint-68e57e0a" aria-describedby="validated-field-error-68e57e0a" required="required" pattern="(3[01])|([12][0-9])|(0?[1-9])" name="doc[dob][day]" id="doc_dob_day"></div>
+
+          <span id="memorable-date-day-hint-68e57e0a" class="display-none">
+            Example: 28
+          </span>
+          </lg-validated-field>
+          <lg-validated-field error-id="validated-field-error-68e57e0a">
+          
+          <div aria-labelledby="memorable-date-label-68e57e0a" class="margin-bottom-4 string required doc_dob_year usa-form-group margin-y-0"><label class="usa-label string required usa-label" id="memorable-date-year-label-68e57e0a" for="doc_dob_year">Year</label><input type="text" class="string required validated-field__input memorable-date__year usa-input" minlength="4" maxlength="4" aria-invalid="false" aria-labelledby="memorable-date-year-label-68e57e0a memorable-date-year-hint-68e57e0a" aria-describedby="validated-field-error-68e57e0a" required="required" pattern="\d{4}" name="doc[dob][year]" id="doc_dob_year"></div>
+
+          <span id="memorable-date-year-hint-68e57e0a" class="display-none">
+            Example: 1986
+          </span>
+        </lg-validated-field>
+    </div>
+</lg-memorable-date><div id="validated-field-error-68e57e0a" class="usa-error-message display-none" data-nds-date-fallback="">
+</div>
+<div class="usa-input margin-top-0" data-nds-date-single="">
+  <label class="usa-input__label usa-input__label--visible" for="memorable-date-single-68e57e0a">Date of birth</label>
+  <div class="usa-input__shell">
+    <input type="text" id="memorable-date-single-68e57e0a" class="usa-input__control" inputmode="numeric" maxlength="14" autocomplete="bday" aria-describedby="validated-field-hint-68e57e0a" aria-invalid="false">
+  </div>
+  <p class="usa-input__error usa-error-message" data-nds-error="" id="memorable-date-single-68e57e0a_nds_error" aria-live="polite"><svg class="usa-icon" width="24" height="24" focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M10.8 6h2.4v7.2h-2.4zm-.24 10.56c0-.795.36-1.44 1.44-1.44s1.44.645 1.44 1.44c0 .796-.36 1.44-1.44 1.44s-1.44-.645-1.44-1.44"></path><path fill="currentColor" fill-rule="evenodd" d="M12 22.8c6 0 10.8-4.8 10.8-10.8S18 1.2 12 1.2 1.2 6 1.2 12 6 22.8 12 22.8m0-2.4c-4.68 0-8.4-3.72-8.4-8.4S7.32 3.6 12 3.6s8.4 3.72 8.4 8.4-3.72 8.4-8.4 8.4" clip-rule="evenodd"></path></svg><span class="usa-input__error-inner"></span></p>
+</div>
+<div id="validated-field-hint-68e57e0a" class="usa-hint">
+    Example: 4 28 1986
+</div>
+</lg-nds-date-field>
+<button type="button" id="continue">Continue</button></form></main>
+<script>window.rewrites=0;const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(HTMLInputElement.prototype,'value',{get(){return d.get.call(this)},set(v){if(this.closest('[data-nds-date-single]'))window.rewrites++;d.set.call(this,v)}});</script>
+<script src="/after.js"></script></body></html>
